@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
+  CreditCard,
   FileText,
   Globe2,
   KeyRound,
@@ -43,6 +44,8 @@ export default function CustomerConsole() {
   const [ssoProviders, setSsoProviders] = useState([]);
   const [quotes, setQuotes] = useState([]);
   const [poByQuoteId, setPoByQuoteId] = useState({});
+  const [invoices, setInvoices] = useState([]);
+  const [wireRefByInv, setWireRefByInv] = useState({});
 
   // Forms
   const [newMemberEmail, setNewMemberEmail] = useState("");
@@ -66,7 +69,7 @@ export default function CustomerConsole() {
       setLoading(true);
       setError(null);
       try {
-        const [wsList, idps, quoteList] = await Promise.all([
+        const [wsList, idps, quoteList, invList] = await Promise.all([
           controlPlaneApi.listOrgWorkspaces(activeSession.organizationId, {
             token: activeSession.accessToken,
           }),
@@ -76,10 +79,14 @@ export default function CustomerConsole() {
           controlPlaneApi
             .listOrgQuotes(activeSession.organizationId, { token: activeSession.accessToken })
             .catch(() => []),
+          controlPlaneApi
+            .listOrgInvoices(activeSession.organizationId, { token: activeSession.accessToken })
+            .catch(() => []),
         ]);
         setWorkspaces(wsList);
         setSsoProviders(idps);
         setQuotes(quoteList);
+        setInvoices(invList);
         const wsId = activeSession.workspaceId || wsList[0]?.id || "";
         if (wsId) {
           setSelectedWsId(wsId);
@@ -219,6 +226,32 @@ export default function CustomerConsole() {
         { token: session.accessToken }
       );
       setNotice(res.nextAction || "Quote accepted.");
+      await refreshConsole(session);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function handleSubmitWire(inv) {
+    if (!session?.accessToken) return;
+    const txnRef = (wireRefByInv[inv.id] || "").trim();
+    if (txnRef.length < 3) {
+      setError("Enter your bank wire / UTR transaction reference.");
+      return;
+    }
+    setError(null);
+    setNotice(null);
+    try {
+      await controlPlaneApi.submitInvoiceWire(
+        inv.id,
+        {
+          method: "BankTransfer",
+          transactionRef: txnRef,
+          claimedAmountMinor: inv.balanceDueMinor || inv.totalMinor,
+        },
+        { token: session.accessToken }
+      );
+      setNotice(`Wire reference ${txnRef} submitted for Finance Maker-Checker verification.`);
       await refreshConsole(session);
     } catch (err) {
       setError(err.message);
@@ -372,6 +405,7 @@ export default function CustomerConsole() {
           {[
             { id: "workspaces", label: "Workspaces & Entitlements", icon: Layers },
             { id: "quotes", label: `Quotes & POs (${quotes.length})`, icon: FileText },
+            { id: "invoices", label: `Invoices (${invoices.length})`, icon: CreditCard },
             { id: "members", label: "Members & Seats", icon: Users },
             { id: "access", label: "Domains & Enterprise SSO", icon: ShieldCheck },
           ].map((item) => {
@@ -580,6 +614,67 @@ export default function CustomerConsole() {
                         className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
                       >
                         Accept Quote & Activate
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
+        )}
+
+        {tab === "invoices" && (
+          <div className="space-y-4">
+            {invoices.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
+                No enterprise invoices issued yet.
+              </div>
+            ) : (
+              invoices.map((inv) => (
+                <div
+                  key={inv.id}
+                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h2 className="font-mono text-base font-semibold text-slate-900">
+                          {inv.invoiceNumber}
+                        </h2>
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                          {inv.status}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-500">
+                        Due {new Date(inv.dueUtc).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-base font-semibold text-slate-900">
+                        {formatMinorCurrency(inv.totalMinor, inv.currencyCode)}
+                      </div>
+                      <div className="text-xs text-amber-700">
+                        Balance due: {formatMinorCurrency(inv.balanceDueMinor, inv.currencyCode)}
+                      </div>
+                    </div>
+                  </div>
+                  {inv.balanceDueMinor > 0 && inv.status !== "Voided" && (
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                      <input
+                        type="text"
+                        value={wireRefByInv[inv.id] || ""}
+                        onChange={(e) =>
+                          setWireRefByInv((prev) => ({ ...prev, [inv.id]: e.target.value }))
+                        }
+                        placeholder="Bank Wire / UTR Reference (e.g. UTR-HDFC-123456)"
+                        className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleSubmitWire(inv)}
+                        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                      >
+                        Submit Wire Ref
                       </button>
                     </div>
                   )}

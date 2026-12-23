@@ -121,6 +121,13 @@ export const controlPlaneApi = {
       body: payload,
       token,
     }),
+  listOrgInvoices: (orgId, { token }) => request(`/console/orgs/${orgId}/invoices`, { token }),
+  submitInvoiceWire: (invoiceId, payload, { token }) =>
+    request(`/console/invoices/${invoiceId}/submit-wire`, {
+      method: "POST",
+      body: payload,
+      token,
+    }),
   listOrgWorkspaces: (orgId, { token }) =>
     request(`/console/orgs/${orgId}/workspaces`, { token }),
   getWorkspace: (workspaceId, { token }) =>

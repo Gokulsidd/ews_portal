@@ -1,10 +1,11 @@
-import RegisterWizard from "@/components/register/RegisterWizard";
+import PlgSignupFlow from "@/components/control-plane/plg-signup-flow";
 
 export const metadata = {
-  title: "Sign Up",
-  description: "Create your XecTec account — choose an account type and plan, verify your email, and get started.",
+  title: "Launch Workspace — Self-Serve Signup",
+  description:
+    "Launch your residency-pinned XecTec EWS workspace with verified email, live multi-currency pricing, and instant provisioning.",
 };
 
 export default function SignupPage() {
-  return <RegisterWizard />;
+  return <PlgSignupFlow />;
 }

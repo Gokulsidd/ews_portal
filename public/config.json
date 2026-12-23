@@ -19,6 +19,7 @@
     "FETCH_CATALOG_FROM_API": false,
     "TIMEOUT_MS": 15000,
     "BASE_URLS": {
+      "CONTROL_PLANE_API": "http://localhost:8000/api/v1",
       "REGISTRATION_API": "https://app.xectec.in/EWS.RegistrationAPI",
       "AUTH_API": "https://app.xectec.in/EWS.RegistrationAPI",
       "PORTAL_BFF": "/EWS_Portal/api",

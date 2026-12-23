@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import FloatingAiChatbot from "@/components/control-plane/floating-ai-chatbot";
 import {
   clearCustomerSession,
   controlPlaneApi,
@@ -46,6 +47,7 @@ export default function CustomerConsole() {
   const [poByQuoteId, setPoByQuoteId] = useState({});
   const [invoices, setInvoices] = useState([]);
   const [wireRefByInv, setWireRefByInv] = useState({});
+  const [newScimToken, setNewScimToken] = useState("");
 
   // Forms
   const [newMemberEmail, setNewMemberEmail] = useState("");
@@ -253,6 +255,20 @@ export default function CustomerConsole() {
       );
       setNotice(`Wire reference ${txnRef} submitted for Finance Maker-Checker verification.`);
       await refreshConsole(session);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function handleGenerateScimToken() {
+    if (!selectedWsId || !session?.accessToken) return;
+    setError(null);
+    try {
+      const res = await controlPlaneApi.createScimToken(selectedWsId, {
+        token: session.accessToken,
+      });
+      setNewScimToken(res.rawToken);
+      setNotice("SCIM 2.0 Bearer token created — copy it now (shown only once).");
     } catch (err) {
       setError(err.message);
     }
@@ -822,10 +838,30 @@ export default function CustomerConsole() {
                   Save Entra ID OIDC Provider
                 </button>
               </form>
+              <div className="mt-5 border-t border-slate-100 pt-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-slate-800">
+                    SCIM 2.0 Directory Sync (/scim/v2/Users)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleGenerateScimToken}
+                    className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                  >
+                    Generate SCIM Token
+                  </button>
+                </div>
+                {newScimToken && (
+                  <code className="mt-2 block break-all rounded-lg bg-slate-900 p-2.5 font-mono text-[11px] text-emerald-300">
+                    {newScimToken}
+                  </code>
+                )}
+              </div>
             </div>
           </div>
         )}
       </main>
+      <FloatingAiChatbot routeContext="/console" />
     </div>
   );
 }

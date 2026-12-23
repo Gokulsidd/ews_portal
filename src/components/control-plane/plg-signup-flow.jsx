@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import FloatingAiChatbot from "@/components/control-plane/floating-ai-chatbot";
 import {
   controlPlaneApi,
   createIdempotencyKey,
@@ -560,6 +561,7 @@ export default function PlgSignupFlow() {
           </div>
         )}
       </div>
+      <FloatingAiChatbot routeContext="/signup" />
     </div>
   );
 }

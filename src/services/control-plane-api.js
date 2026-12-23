@@ -154,6 +154,15 @@ export const controlPlaneApi = {
     request(`/console/orgs/${orgId}/sso-providers`, { token }),
   createOrgSsoProvider: (orgId, payload, { token }) =>
     request(`/console/orgs/${orgId}/sso-providers`, { method: "POST", body: payload, token }),
+  listScimTokens: (workspaceId, { token }) =>
+    request(`/console/workspaces/${workspaceId}/scim-tokens`, { token }),
+  createScimToken: (workspaceId, { token }) =>
+    request(`/console/workspaces/${workspaceId}/scim-tokens`, { method: "POST", token }),
+
+  // AI Portal Hybrid-RAG Chatbot
+  portalChat: (payload) => request("/ai/portal/chat", { method: "POST", body: payload }),
+  portalEscalate: (payload) => request("/ai/portal/escalate", { method: "POST", body: payload }),
+  portalFeedback: (payload) => request("/ai/portal/feedback", { method: "POST", body: payload }),
 };
 
 export function formatMinorCurrency(minor, currencyCode = "USD") {

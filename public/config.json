@@ -1,0 +1,319 @@
+{
+  "APPLICATION_NAME_FOR_LANGUAGE_FILE": "EWS",
+  "LANGUAGE_CODE": "en",
+  "STORAGE_KEY": "ews_preferred_language",
+  "SUPPORTED_LANGUAGES": [
+    {
+      "code": "en",
+      "name": "English",
+      "flag": "🇺🇸"
+    },
+    {
+      "code": "th",
+      "name": "ไทย",
+      "flag": "🇹🇭"
+    }
+  ],
+  "API_CONFIG": {
+    "USE_MOCK_API": true,
+    "FETCH_CATALOG_FROM_API": false,
+    "TIMEOUT_MS": 15000,
+    "BASE_URLS": {
+      "REGISTRATION_API": "https://app.xectec.in/EWS.RegistrationAPI",
+      "AUTH_API": "https://app.xectec.in/EWS.RegistrationAPI",
+      "PORTAL_BFF": "/EWS_Portal/api",
+      "MICROSOFT_IDENTITY_API": "https://login.microsoftonline.com"
+    },
+    "ENDPOINTS": {
+      "GET_ACCOUNT_TYPES": "/api/registration/account-types",
+      "GET_PLANS": "/api/registration/plans",
+      "GET_PLAN_BY_ID": "/api/registration/plans/{planId}",
+      "GET_TERMS": "/api/registration/terms",
+      "EMAIL_SEND": "/api/registration/email/send",
+      "EMAIL_VERIFY": "/api/registration/email/verify",
+      "EMAIL_RESEND": "/api/registration/email/send",
+      "PHONE_SEND": "/api/registration/phone/send",
+      "PHONE_VERIFY": "/api/registration/phone/verify",
+      "PHONE_RESEND": "/api/registration/phone/send",
+      "REGISTER_ACCOUNT": "/api/registration/submit",
+      "REGISTRATION_STATUS": "/api/registration/status",
+      "CHECK_MS_ACCOUNT": "/auth/check-ms-account/",
+      "MS_GET_CREDENTIAL_TYPE": "/common/GetCredentialType?mkt=en-US",
+      "MS_USER_REALM": "/common/userrealm/{email}?api-version=2.1"
+    }
+  },
+  "PRICING": {
+    "FREE_PLAN": {
+      "id": "free",
+      "name": "Free",
+      "title": "Start free",
+      "description": "Core document management for up to 2 users with 100 GB storage.",
+      "limits": "OCR search and support not included.",
+      "cta": {
+        "label": "Get started free",
+        "href": "/register?plan=free"
+      }
+    },
+    "PAID_PLANS": [
+      {
+        "id": "bronze",
+        "name": "Bronze",
+        "tagline": "For teams collaborating on documents",
+        "featured": false,
+        "badge": "Popular",
+        "pricing": {
+          "monthly": "$29",
+          "annual": "$24",
+          "unit": "/ seat / month",
+          "annualBillingNote": "Billed annually ($288/seat)",
+          "monthlyBillingNote": "Billed monthly"
+        },
+        "specs": [
+          {
+            "label": "Users",
+            "value": "Minimum 10"
+          },
+          {
+            "label": "Storage",
+            "value": "300 GB"
+          },
+          {
+            "label": "Support",
+            "value": "Remote · 1,000 ฿/hr"
+          },
+          {
+            "label": "Term",
+            "value": "Restricted license"
+          }
+        ],
+        "includesLabel": "Everything in Free, plus",
+        "highlights": [
+          "Document Chat — search, preview and chat with documents",
+          "View and send email inside XecTec",
+          "Collections, column profiles and document sharing",
+          "Reporting dashboards with filters and export",
+          "Full-text OCR search"
+        ],
+        "cta": {
+          "label": "Start 30-day trial",
+          "href": "/register?plan=bronze"
+        },
+        "ctaNote": "No credit card required"
+      },
+      {
+        "id": "silver",
+        "name": "Silver",
+        "tagline": "For departments automating document work",
+        "featured": true,
+        "badge": "Recommended",
+        "pricing": {
+          "monthly": "$69",
+          "annual": "$55",
+          "unit": "/ seat / month",
+          "annualBillingNote": "Billed annually ($660/seat)",
+          "monthlyBillingNote": "Billed monthly"
+        },
+        "specs": [
+          {
+            "label": "Users",
+            "value": "Minimum 7"
+          },
+          {
+            "label": "Storage",
+            "value": "1 TB"
+          },
+          {
+            "label": "Support",
+            "value": "Remote · 3 months free"
+          },
+          {
+            "label": "Term",
+            "value": "3-year minimum"
+          }
+        ],
+        "includesLabel": "Everything in Bronze, plus",
+        "highlights": [
+          "AI document classification",
+          "Automatic metadata tagging and auto-filing",
+          "Student Pack",
+          "Integration with school systems and IDP",
+          "School Relationship Manager (partner support)"
+        ],
+        "cta": {
+          "label": "Choose Silver",
+          "href": "/register?plan=silver"
+        },
+        "ctaNote": "Instant setup · Paid subscription"
+      },
+      {
+        "id": "gold",
+        "name": "Gold",
+        "tagline": "For institutions that need everything",
+        "featured": false,
+        "badge": "Advanced",
+        "pricing": {
+          "monthly": "$149",
+          "annual": "$119",
+          "unit": "/ seat / month",
+          "annualBillingNote": "Billed annually ($1,428/seat)",
+          "monthlyBillingNote": "Billed monthly"
+        },
+        "specs": [
+          {
+            "label": "Users",
+            "value": "Minimum 5"
+          },
+          {
+            "label": "Storage",
+            "value": "1 – 5 TB"
+          },
+          {
+            "label": "Support",
+            "value": "Remote & onsite · 6 months free"
+          },
+          {
+            "label": "Term",
+            "value": "5-year minimum"
+          }
+        ],
+        "includesLabel": "Everything in Silver, plus",
+        "highlights": [
+          "LMS integration",
+          "Knowledge Pack",
+          "Public Chat",
+          "Onsite technical support",
+          "Relationship Manager (partner & product)"
+        ],
+        "cta": {
+          "label": "Choose Gold",
+          "href": "/register?plan=gold"
+        },
+        "ctaNote": "Instant setup · Paid subscription"
+      }
+    ]
+  },
+  "REGISTRATION": {
+    "VERIFICATION": {
+      "phoneRequired": false,
+      "resendCooldownSeconds": 60,
+      "otpLength": 6,
+      "msCreateAccountUrl": "https://signup.live.com",
+      "directMicrosoftDomains": [
+        "outlook.com",
+        "hotmail.com",
+        "live.com",
+        "msn.com",
+        "microsoft.com",
+        "office.com",
+        "office365.com",
+        "windows.net"
+      ]
+    },
+    "ACCOUNT_TYPES": [
+      {
+        "id": "individual",
+        "name": "Individual",
+        "description": "For individual professionals & personal workspace",
+        "enabled": true
+      },
+      {
+        "id": "enterprise",
+        "name": "Enterprise",
+        "description": "For companies, institutions & organization teams",
+        "enabled": true,
+        "contactSalesOnly": false
+      }
+    ],
+    "PLANS": [
+      {
+        "id": "free",
+        "name": "Free",
+        "accountTypes": [
+          "individual",
+          "enterprise"
+        ],
+        "description": "Core document management for up to 2 users",
+        "price": {
+          "amount": 0,
+          "currency": "USD",
+          "billingPeriod": "month"
+        },
+        "features": [
+          "100 GB storage · Up to 2 users",
+          "Core folders, files & email",
+          "Name & date search (no OCR)"
+        ],
+        "available": true
+      },
+      {
+        "id": "bronze",
+        "name": "Bronze",
+        "accountTypes": [
+          "individual",
+          "enterprise"
+        ],
+        "description": "Collaborate on documents with 30-day trial",
+        "price": {
+          "amount": 29,
+          "currency": "USD",
+          "billingPeriod": "month"
+        },
+        "features": [
+          "300 GB storage · Min. 10 users",
+          "Document Chat & Reporting",
+          "OCR search & Remote support"
+        ],
+        "badge": "Popular",
+        "available": true
+      },
+      {
+        "id": "silver",
+        "name": "Silver",
+        "accountTypes": [
+          "individual",
+          "enterprise"
+        ],
+        "description": "AI classification & auto metadata tagging",
+        "price": {
+          "amount": 69,
+          "currency": "USD",
+          "billingPeriod": "month"
+        },
+        "features": [
+          "1 TB storage · Min. 7 users",
+          "AI classification & auto-filing",
+          "Student Pack, IDP & 3-yr min."
+        ],
+        "badge": "Recommended",
+        "available": true
+      },
+      {
+        "id": "gold",
+        "name": "Gold",
+        "accountTypes": [
+          "individual",
+          "enterprise"
+        ],
+        "description": "Full-platform power with onsite support",
+        "price": {
+          "amount": 149,
+          "currency": "USD",
+          "billingPeriod": "month"
+        },
+        "features": [
+          "1–5 TB storage · Min. 5 users",
+          "LMS, Knowledge Pack & Public Chat",
+          "Remote & onsite support · 5-yr min."
+        ],
+        "badge": "Advanced",
+        "available": true
+      }
+    ],
+    "TERMS": {
+      "version": "2026-10",
+      "title": "Terms and Conditions",
+      "content": "/terms",
+      "effectiveAt": "2026-10-01T00:00:00Z"
+    }
+  }
+}

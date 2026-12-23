@@ -1,0 +1,292 @@
+{
+  "brand": {
+    "name": "XecTec",
+    "fullName": "Enterprise Workspace Suite",
+    "tagline": "Turn enterprise complexity into clarity.",
+    "description": "XecTec brings your enterprise applications, documents, metadata and tools into one source-grounded workspace."
+  },
+  "nav": {
+    "enterprise": "Enterprise",
+    "pricing": "Pricing",
+    "login": "Login",
+    "startTrial": "Start Free Trial",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "trial": {
+    "badge": "Free 30-day trial · No credit card required",
+    "shortBadge": "30-day free trial",
+    "subtext": "Free for 30 days. No credit card required.",
+    "ctaLabel": "Start Free Trial",
+    "durationDays": "30 days",
+    "periodLabel": "one month"
+  },
+  "hero": {
+    "badgeLabel": "XecTec Suite",
+    "badgeText": "Source-Grounded Enterprise Document Suite",
+    "titleLine1": "Turn enterprise complexity",
+    "titleAccent": "into absolute clarity.",
+    "description": "Upload your documents, spreadsheets, policies, and reports. Get instant synthesized answers, verifiable citations, and automated reporting dashboards.",
+    "primaryCta": "Start Free 30-Day Trial",
+    "secondaryCta": "Explore Live Workspace Demo",
+    "trialReassurance": "Free for 30 days · No credit card required · Instant access",
+    "sourcesLabel": "Sources",
+    "chatLabel": "Document Chat",
+    "dashboardLabel": "Operations Dashboard",
+    "sourceFilesTitle": "Source Files",
+    "addSources": "Add Sources",
+    "groundedNotice": "Strictly source-grounded. Click citation numbers to inspect source passages.",
+    "askPlaceholder": "Ask a question about your enterprise documents...",
+    "actionStudio": "Document Action Studio",
+    "briefingDoc": "Briefing Doc",
+    "autoTagging": "Auto-Tagging",
+    "auditReview": "Audit Review",
+    "exportTable": "Export Table",
+    "exportData": "Export Data",
+    "dataExported": "Data Exported!",
+    "throughputMetric": "Throughput",
+    "throughputDesc": "1.42M files processed YoY",
+    "ocrMetric": "OCR Recognition",
+    "ocrDesc": "High fidelity bilingual scan",
+    "classifiedMetric": "Auto-Classified",
+    "classifiedDesc": "Zero manual entry required",
+    "sampleQuestion": "What were the primary findings in our Q3 financial audit regarding automated document processing and classification throughput?",
+    "sampleAnswer": "In Q3, enterprise document processing throughput expanded to 1.42 million files, achieving a 24.6% increase year-over-year. Automated document classification successfully categorized 94.2% of inbound records into structured metadata without requiring manual data-entry intervention.",
+    "viewPassage": "View Passage"
+  },
+  "trust": {
+    "eyebrow": "Built for modern enterprise workspaces",
+    "lead": "Enterprise work is spread across too many tools.",
+    "highlight": "XecTec connects them into one consistent experience",
+    "rest": " — a single place to sign in, launch applications and keep context as you move between them.",
+    "pillars": {
+      "applications": "Applications",
+      "documents": "Documents",
+      "metadata": "Metadata",
+      "email": "Email",
+      "workflows": "Workflows"
+    }
+  },
+  "platform": {
+    "eyebrow": "The platform",
+    "titleLine1": "One workspace.",
+    "titleLine2": "Many applications.",
+    "titleLine3": "One connected experience.",
+    "description": "XecTec is the layer that sits above your enterprise applications. Users sign in once and reach every tool through the same consistent workspace — same navigation, same patterns, same context.",
+    "centralHub": "Central Grounded Hub",
+    "allAppsConnected": "All enterprise applications connected in real time"
+  },
+  "applications": {
+    "eyebrow": "Applications",
+    "title": "Everything your workspace needs",
+    "description": "Each XecTec application is a focused module that opens inside the same workspace.",
+    "availableTag": "Core",
+    "availableCta": "Available in XecTec",
+    "soonLabel": "Coming Soon",
+    "items": {
+      "documents": {
+        "name": "Document Workspace",
+        "description": "Work with enterprise documents from a unified workspace with folder controls and full-text search."
+      },
+      "metadata": {
+        "name": "Metadata & Classification",
+        "description": "Manage and work with document metadata, auto-tagging, and taxonomy schemas efficiently."
+      },
+      "email": {
+        "name": "Email Preview",
+        "description": "Access, preview, and link enterprise email content directly within the document workspace."
+      },
+      "share": {
+        "name": "Document Share",
+        "description": "Securely distribute documents with role-based link expiry and download governance."
+      },
+      "more": {
+        "name": "More Applications",
+        "description": "Modular enterprise tools and partner integrations plug directly into the workspace."
+      }
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "How XecTec works",
+    "title": "Three steps to a connected workspace",
+    "steps": {
+      "step1": {
+        "title": "Connect",
+        "text": "Bring your enterprise applications, documents, and email into one unified workspace."
+      },
+      "step2": {
+        "title": "Access",
+        "text": "Launch the applications you need from a single authenticated environment with SSO."
+      },
+      "step3": {
+        "title": "Work",
+        "text": "Move between applications without losing context, with grounded AI assistance."
+      }
+    }
+  },
+  "enterpriseFeatures": {
+    "eyebrow": "Enterprise",
+    "title": "Built for the way enterprises work",
+    "description": "The foundations that let a workspace scale across teams, departments and applications.",
+    "items": {
+      "unifiedWorkspace": {
+        "title": "Unified Workspace",
+        "text": "One entry point for every application and document repository your teams rely on."
+      },
+      "secureAccess": {
+        "title": "Secure Access",
+        "text": "Single sign-on (SSO) and role-based permissions governing access across all modules."
+      },
+      "modularEcosystem": {
+        "title": "Application Ecosystem",
+        "text": "Modular applications that plug seamlessly into the same consistent environment."
+      },
+      "consistentExperience": {
+        "title": "Consistent Experience",
+        "text": "Shared navigation, design tokens, and interaction patterns across every module."
+      },
+      "scalableArchitecture": {
+        "title": "Scalable Architecture",
+        "text": "Designed to scale horizontally as your document archives and team volume grow."
+      },
+      "enterpriseReady": {
+        "title": "Enterprise Ready",
+        "text": "Built specifically around audit requirements, retention governance, and high availability."
+      }
+    }
+  },
+  "productPreview": {
+    "eyebrow": "Product",
+    "title": "A workspace built around your applications",
+    "description": "Applications live side by side in one frame. Switch modules, keep your place.",
+    "columns": {
+      "name": "Name",
+      "type": "Type",
+      "owner": "Owner"
+    },
+    "breadcrumb": "Document Workspace / All documents"
+  },
+  "testimonials": {
+    "eyebrow": "Proven Value",
+    "title": "Trusted by forward-thinking organizations",
+    "description": "See how enterprise teams and academic institutions accelerate document workflows with XecTec.",
+    "items": {
+      "somchai": {
+        "quote": "The Document Chat with verifiable citation anchors cut our audit response time by 75%. Our legal and compliance teams verify contract clauses in seconds instead of digging through filing cabinets.",
+        "author": "Somchai Prasert",
+        "role": "Head of Operations & Compliance",
+        "org": "Bangkok Academic Network",
+        "metric": "75% Faster Audit Response"
+      },
+      "arisara": {
+        "quote": "Automated document classification sorted over 45,000 legacy records into structured folders without manual data entry. It transformed our archival backlog into an active, searchable intelligence hub.",
+        "author": "Dr. Arisara V.",
+        "role": "Enterprise Solutions Architect",
+        "org": "Siam Logistics & Distribution",
+        "metric": "45k+ Files Auto-Classified"
+      },
+      "thanawat": {
+        "quote": "The unified reporting dashboard and full-text OCR search mean our staff never lose track of procurement agreements. Moving from fragmented software to one integrated workspace is transformative.",
+        "author": "Thanawat K.",
+        "role": "Chief Information Officer",
+        "org": "Eastern Education Group",
+        "metric": "99.4% OCR Recognition Rate"
+      }
+    }
+  },
+  "pricingPreview": {
+    "eyebrow": "Pricing",
+    "title": "Plans that scale with your workspace",
+    "cta": "View Pricing",
+    "cardCta": "See plan details"
+  },
+  "pricing": {
+    "heroEyebrow": "Transparent Pricing",
+    "heroTitle": "Simple, predictable plans designed for deep work",
+    "heroDescription": "Start risk-free with a full-featured 30-day trial on any tier, or begin with our free community workspace.",
+    "comparisonEyebrow": "Capabilities Matrix",
+    "comparisonTitle": "Full comparison",
+    "comparisonDescription": "Compare core features across Free, Bronze, Silver, and Gold tiers.",
+    "faqTitle": "Frequently asked questions",
+    "freePlanBadge": "Recommended for new teams",
+    "trialBannerTitle": "Experience the full power of XecTec risk-free for 30 days",
+    "trialBannerDescription": "Unlock all apps, advanced reporting, OCR, and team collaboration with zero commitments.",
+    "includesLabel": "WHAT'S INCLUDED",
+    "billedMonthly": "Billed monthly",
+    "billedAnnually": "Billed annually",
+    "save20": "Save 20%",
+    "contactSales": "Contact Sales",
+    "trialNotice": "30-day free trial is available exclusively for the Bronze plan."
+  },
+  "landingFaqs": {
+    "eyebrow": "Questions & Answers",
+    "title": "Frequently asked questions",
+    "description": "Everything you need to know about the Enterprise Workspace Suite and free trial.",
+    "items": {
+      "q1": {
+        "q": "What is the 30-day free trial and what does it include?",
+        "a": "The 30-day free trial gives your team full unrestricted access to the XecTec Document Workspace, Document Chat with AI citations, automated metadata classification, and operations dashboards. No credit card is required to sign up."
+      },
+      "q2": {
+        "q": "How does Document Chat ensure answers are accurate?",
+        "a": "Document Chat is strictly source-grounded. Every factual answer includes clickable inline citation numbers ([1], [2]) that pinpoint the exact page and paragraph in your uploaded files, eliminating hallucinations."
+      },
+      "q3": {
+        "q": "Can XecTec integrate with our existing email and storage systems?",
+        "a": "Yes. XecTec connects with your existing enterprise mail servers, local file repositories, cloud object storage, and institutional LMS platforms with single sign-on (SSO) and role-based access control."
+      },
+      "q4": {
+        "q": "What happens after our 30-day free trial expires?",
+        "a": "At the end of your 30 days, you can choose to upgrade to our Bronze, Silver, or Gold tier depending on your organization's user and storage requirements. Your data and workspace configurations remain intact."
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Ready to turn complexity into clarity?",
+    "description": "Join organizations using XecTec to synthesize documents, automate classification, and collaborate with source-grounded precision.",
+    "primary": "Start Free 30-Day Trial",
+    "secondary": "Explore Enterprise",
+    "trialReassurance": "Full access to all applications and AI tools for 30 days. No credit card required."
+  },
+  "footer": {
+    "copyright": "All rights reserved.",
+    "soonLabel": "Soon",
+    "product": "Product",
+    "company": "Company",
+    "resources": "Resources",
+    "legal": "Legal"
+  },
+  "auth": {
+    "loginTitle": "Sign in to XecTec",
+    "loginSubtitle": "Access your enterprise workspace and grounded documents",
+    "registerTitle": "Start your 30-day free trial",
+    "registerSubtitle": "Full access to all applications and studio tools. No credit card required.",
+    "emailLabel": "Microsoft Work / School Email",
+    "phoneLabel": "Phone Number",
+    "passwordLabel": "Password",
+    "companyLabel": "Company Name",
+    "fullNameLabel": "Full Name",
+    "msAccountMandatory": "Microsoft Account is mandatory",
+    "msAccountRequiredDesc": "XecTec requires an active Microsoft account (Work, School, or personal) to register.",
+    "msSignUpButton": "Sign up with Microsoft",
+    "msVerified": "Verified Microsoft Account",
+    "msNotRegistered": "Microsoft Account is mandatory. This email is not registered with Microsoft.",
+    "signInButton": "Sign in",
+    "createAccountButton": "Create account",
+    "alreadyHaveAccount": "Already have an account?",
+    "dontHaveAccount": "Don't have an account?",
+    "forgotPassword": "Forgot password?"
+  },
+  "common": {
+    "language": "Language",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "learnMore": "Learn more",
+    "initializing": "Initializing workspace...",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  }
+}

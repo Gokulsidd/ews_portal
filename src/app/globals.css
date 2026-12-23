@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+/* Configure class-based dark mode variant for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Bulletproof Theme Logo Rules */
+html.dark .theme-logo-light {
+  display: none !important;
+}
+html.dark .theme-logo-dark {
+  display: block !important;
+}
+html:not(.dark) .theme-logo-light {
+  display: block !important;
+}
+html:not(.dark) .theme-logo-dark {
+  display: none !important;
+}
+
+/* ───────────────────────── Swiss-Architectural Enterprise Theme ───────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* Surfaces (Editorial Light Mode) */
+  --canvas: #ffffff;
+  --surface: #f7f8fa;
+  --surface-elevated: #ffffff;
+  --surface-card: #ffffff;
+  --surface-subtle: #eff2f6;
+
+  /* High-Contrast Executive Band */
+  --exec-bg: #0b1220;
+  --exec-surface: #131c2e;
+  --exec-border: rgba(255, 255, 255, 0.10);
+  --exec-fg: #f8fafc;
+  --exec-muted: #94a3b8;
+
+  /* Text Typography */
+  --fg: #0b1220;
+  --fg-muted: #475569;
+  --fg-subtle: #64748b;
+
+  /* Architectural Hairlines & Borders */
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.15);
+
+  /* Unified Enterprise Cobalt & Teal Brand Accents */
+  --accent: #0b57d0;
+  --accent-strong: #0842a0;
+  --accent-soft: rgba(11, 87, 208, 0.09);
+  --teal: #0d9488;
+  --teal-soft: rgba(13, 148, 136, 0.10);
+
+  /* Semantic Status */
+  --success: #0f7b3e;
+  --success-soft: rgba(15, 123, 62, 0.10);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.10);
+  --danger: #c62828;
+  --danger-soft: rgba(198, 40, 40, 0.09);
+
+  /* Compatibility aliases so every legacy token maps cleanly */
+  --google-blue: var(--accent);
+  --google-red: var(--danger);
+  --google-yellow: #d97706;
+  --google-green: var(--success);
+  --gemini-purple: #1d4ed8;
+  --gemini-coral: #0d9488;
+
+  /* Component Tokens */
+  --text-gradient: linear-gradient(180deg, #0b1220 0%, #334155 100%);
+  --grid-dot-color: rgba(15, 23, 42, 0.07);
+  --grid-line-color: rgba(15, 23, 42, 0.045);
+  --card-hover-border: rgba(11, 87, 208, 0.28);
+  --card-hover-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.12);
+  --pill-bg: rgba(15, 23, 42, 0.03);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces (Obsidian Executive Dark Mode) */
+  --canvas: #090b10;
+  --surface: #10131a;
+  --surface-elevated: #161b24;
+  --surface-card: #12161f;
+  --surface-subtle: #1c222e;
+
+  /* High-Contrast Executive Band */
+  --exec-bg: #0f141e;
+  --exec-surface: #161d2b;
+  --exec-border: rgba(255, 255, 255, 0.09);
+  --exec-fg: #f8fafc;
+  --exec-muted: #94a3b8;
+
+  /* Text Typography */
+  --fg: #f1f5f9;
+  --fg-muted: #94a3b8;
+  --fg-subtle: #64748b;
+
+  /* Architectural Hairlines & Borders */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Unified Enterprise Cobalt & Teal Brand Accents */
+  --accent: #4c8df6;
+  --accent-strong: #6ea4f9;
+  --accent-soft: rgba(76, 141, 246, 0.14);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.13);
+
+  /* Semantic Status */
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+
+  /* Compatibility aliases */
+  --google-blue: var(--accent);
+  --google-red: var(--danger);
+  --google-yellow: #fbbf24;
+  --google-green: var(--success);
+  --gemini-purple: #60a5fa;
+  --gemini-coral: #2dd4bf;
+
+  /* Component Tokens */
+  --text-gradient: linear-gradient(180deg, #ffffff 0%, rgba(241, 245, 249, 0.78) 100%);
+  --grid-dot-color: rgba(255, 255, 255, 0.07);
+  --grid-line-color: rgba(255, 255, 255, 0.04);
+  --card-hover-border: rgba(76, 141, 246, 0.36);
+  --card-hover-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.6);
+  --pill-bg: rgba(255, 255, 255, 0.04);
+}
+
+/* ───────────────────────── Tailwind v4 Theme Mapping ───────────────────────── */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-card: var(--surface-card);
+  --color-surface-subtle: var(--surface-subtle);
+
+  /* Text */
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
+  /* Lines & Borders */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* Unified Brand & Semantic Colors */
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+
+  /* Legacy aliases mapped to unified enterprise tokens */
+  --color-google-blue: var(--google-blue);
+  --color-google-red: var(--google-red);
+  --color-google-yellow: var(--google-yellow);
+  --color-google-green: var(--google-green);
+  --color-gemini-purple: var(--gemini-purple);
+  --color-gemini-coral: var(--gemini-coral);
+
+  /* Micro-animations */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-drift: drift 32s ease-in-out infinite alternate;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  @keyframes drift {
+    0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+    100% { transform: translate3d(2%, 1%, 0) scale(1.04); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.9); }
+  }
+}
+
+/* ───────────────────────── Base Styles ───────────────────────── */
+html {
+  background-color: var(--canvas);
+  scroll-behavior: smooth;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Multilingual & Thai Script Optimizations */
+:lang(th),
+[lang="th"] {
+  letter-spacing: normal !important;
+  word-break: break-word;
+}
+
+:lang(th) h1,
+:lang(th) h2,
+:lang(th) h3,
+[lang="th"] h1,
+[lang="th"] h2,
+[lang="th"] h3 {
+  line-height: 1.35 !important;
+  letter-spacing: normal !important;
+}
+
+::selection {
+  background: rgba(11, 87, 208, 0.20);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* ───────────────────────── Enterprise Utilities ───────────────────────── */
+@utility text-balance-safe {
+  text-wrap: balance;
+}
+
+@utility text-gradient {
+  background: var(--text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Confident Enterprise Cobalt → Teal Accent Text */
+@utility text-gradient-gemini {
+  background: linear-gradient(95deg, #0b57d0 0%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient-gemini {
+  background: linear-gradient(95deg, #6ea4f9 0%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Crisp Architectural Grid */
+@utility bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility bg-notebook-grid {
+  background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* Enterprise Pill Badge */
+@utility pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--color-line-strong);
+  background-color: var(--pill-bg);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Citation Chip */
+@utility citation-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.2rem;
+  min-width: 1.2rem;
+  padding: 0 0.35rem;
+  border-radius: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all 0.15s ease;
+}
+
+/* Architectural Surface Card */
+@utility studio-card {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface-card);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+}
+
+.studio-card:hover {
+  border-color: var(--card-hover-border);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
+}
+
+/* Executive Custom Scrollbar (Used in Legal Reader & Panels) */
+.enterprise-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.enterprise-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.enterprise-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.enterprise-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+  border-radius: 9999px;
+}
+.enterprise-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fg-subtle);
+}
+
+/* Hero Entrance */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-in {
+  animation: hero-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,61 @@
+/* Unified registration styles mapped cleanly onto global enterprise tokens. */
+
+.scope {
+  --rg-accent: var(--accent);
+  --rg-accent-strong: var(--accent-strong);
+  --rg-accent-soft: var(--accent-soft);
+  --rg-violet: var(--teal);
+  --rg-ok: var(--success);
+  --rg-err: var(--danger);
+  --rg-panel: var(--surface-card);
+  --rg-field: var(--canvas);
+}
+
+.scope input,
+.scope select,
+.scope textarea {
+  outline: none !important;
+}
+
+.scope input:focus,
+.scope input:focus-visible,
+.scope select:focus,
+.scope select:focus-visible,
+.scope textarea:focus,
+.scope textarea:focus-visible {
+  outline: none !important;
+}
+
+.stepIn {
+  animation: stepIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pop {
+  animation: pop 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.shake {
+  animation: shake 0.28s ease-in-out both;
+}
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.65); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepIn, .pop, .shake {
+    animation: none !important;
+  }
+}
